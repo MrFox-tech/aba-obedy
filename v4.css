@@ -343,3 +343,23 @@ html { scrollbar-gutter: stable; }
 .sm__tot{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);text-align:right;font-size:14px;color:var(--txt)}.sm__tot b{font-size:15px;color:var(--ink)}
 .md__in .tg{cursor:pointer;transition:background .15s,color .15s}.md__in .tg:hover{background:var(--ink);color:#fff}
 .md__in .tg{padding:5px 10px;line-height:16px}
+
+/* телефон, первый экран (08.12): компактно — дата в строку, цифры 2×2 мельче, кнопки в ряд, фото попадают в первый экран */
+@media (max-width:760px){
+  .h4__in{gap:22px;padding-top:16px;padding-bottom:28px}
+  .h4 .crumbs{font-size:12px;gap:6px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}.h4 .crumbs i{width:10px}
+  .h4__top{margin-top:14px;gap:10px}.h4__top .h4__lbl{padding:5px 12px;font-size:11px}.h4__arr .r3a{width:34px;height:34px}
+  .h4__h1{margin-top:12px;font-size:clamp(25px,8vw,34px);white-space:nowrap}
+  .h4__cd{margin-top:8px;font-size:13px}.h4__cd b{font-size:16px;margin-left:4px}
+  .h4__facts{margin-top:16px;grid-template-columns:1fr 1fr;gap:10px 16px}
+  .h4__facts b{font-size:20px}.h4__facts li{font-size:11.5px;line-height:1.25}
+  .h4__facts button{padding:4px 6px;margin:-4px -6px}
+  .h4__btns{margin-top:18px;gap:8px;flex-wrap:nowrap}
+  .h4__btns .btn{flex:1 1 0;min-width:0;height:48px;padding:0 10px;font-size:14px;white-space:nowrap}
+  .h4__btns .btn svg{display:none}
+  .h4__vis{aspect-ratio:auto;height:clamp(190px,58vw,250px)}
+  .h4__ph--1{width:80%;top:auto;bottom:0}.h4__ph--2{width:38%;right:0;top:0;bottom:auto}
+  .h4__cap{top:auto;bottom:8px;left:8px;max-width:calc(100% - 16px);padding:6px 9px}
+  .h4__cap small{font-size:9.5px}.h4__cap b{font-size:12px;line-height:1.2}.h4__cap span{display:none}
+  .k4__in{grid-template-columns:minmax(0,1fr)}.r3k__box{grid-template-columns:minmax(0,1fr)}
+}
