@@ -379,3 +379,14 @@ html { scrollbar-gutter: stable; }
   .wd__d{flex-wrap:nowrap}.wd__d b{font-size:16px}.wd__dt.is-hid{display:none}
   .wd__m{font-size:13px}.wd__m i{width:44px;height:33px}
 }
+
+/* SEO 08.12: H1 = ключ «Обеды в офис с доставкой» строкой над датой; дата остаётся крупной */
+.h4__h1 .h4__kw{display:block;font-size:18px;line-height:1.3;font-weight:700;color:#cfcfcf;margin-bottom:6px;white-space:normal}
+.h4__h1 .h4__dt{display:block}
+@media (max-width:760px){.h4__h1 .h4__kw{font-size:14px;margin-bottom:4px}}
+/* текст для поиска перед частыми вопросами */
+.seo4{padding:64px 0 8px}
+.seo4__in h2{font-size:clamp(26px,3vw,36px);margin:0 0 18px}
+.seo4__txt{max-width:860px;color:var(--txt);font-size:16px;line-height:1.6}
+.seo4__txt p{margin:0 0 12px}.seo4__txt h3{font-size:20px;color:var(--ink);margin:22px 0 8px}
+@media (max-width:760px){.seo4{padding:40px 0 0}.seo4__txt{font-size:15px}}

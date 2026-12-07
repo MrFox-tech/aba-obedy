@@ -233,12 +233,12 @@
     var sum = s.price + adds.reduce(function (t, x) { return t + (st.sm.a[x.id] ? +x.price : 0); }, 0);
     var cover = A.setCover(s.key);
     big = big || (cover ? 'cover' : xs[0]);
-    var bigHtml = big === 'cover' ? '<img src="' + esc(cover) + '" alt="">' : A.photo(big);
+    var alt = esc('Комплексный обед «' + s.title + '»'), bigHtml = big === 'cover' ? '<img src="' + esc(cover) + '" alt="' + alt + '">' : A.photo(big);
     // переключение меню/фото внутри открытого окна: высота не уменьшается и прокрутка остаётся — окно не прыгает
     var box = $('[data-md-box]'), re = !$('[data-md]').hidden && box.querySelector('.sm'), h = box.offsetHeight, sc = box.scrollTop;
     var tot = {}; ['calories', 'protein', 'fat', 'carbs'].forEach(function (f) { var n = 0, has = false; xs.forEach(function (x) { if (x[f] != null && !isNaN(+x[f])) { n += +x[f]; has = true; } }); tot[f] = has ? Math.round(n) : null; });
     var kb = A.kbju(tot);
-    A.openModal('<div class="sm"><div class="sm__g"><div class="sm__th">' + (cover ? '<button type="button" data-sm-th="cover" class="' + (big === 'cover' ? 'is-on' : '') + '"><img src="' + esc(cover) + '" alt=""></button>' : '') +
+    A.openModal('<div class="sm"><div class="sm__g"><div class="sm__th">' + (cover ? '<button type="button" data-sm-th="cover" class="' + (big === 'cover' ? 'is-on' : '') + '"><img src="' + esc(cover) + '" alt="' + alt + '"></button>' : '') +
       xs.map(function (x) { return '<button type="button" data-sm-th="' + x.id + '" class="' + (x === big ? 'is-on' : '') + '">' + A.photo(x) + '</button>'; }).join('') + '</div>' +
       '<div class="sm__big">' + bigHtml + '</div>' + (kb ? '<div class="sm__kb"><b>КБЖУ комплекса · Меню № ' + (v + 1) + '</b>' + kb + '</div>' : '') + '</div>' +
       '<div><h3>' + esc(s.title) + '</h3><div class="sm__lbl">Состав на ' + A.dayShort(d.date) + '</div>' +
@@ -358,6 +358,16 @@
   A.onChange = function () { if (A.date) body(); };
   $('[data-fact-cnt]').textContent = A.PIECE.length;
   $('[data-fact-sets]').textContent = A.SETS.length;
+  // разметка для поиска: комплексные обеды с ценой «от–до» (цены — из того же меню, что и на странице)
+  (function () {
+    var ps = A.SETS.map(function (s) { return +s.price; }).filter(function (n) { return n > 0; }); if (!ps.length) return;
+    var j = document.createElement('script'); j.type = 'application/ld+json';
+    j.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: 'Комплексные обеды в офис с доставкой',
+      description: 'Комплексные обеды с доставкой в офис по Москве: ' + A.SETS.map(function (s) { return s.title; }).join(', ') + '. Два варианта меню на каждый день.',
+      brand: { '@type': 'Brand', name: 'ABA-Catering' },
+      offers: { '@type': 'AggregateOffer', priceCurrency: 'RUB', lowPrice: Math.min.apply(null, ps), highPrice: Math.max.apply(null, ps), offerCount: ps.length } });
+    document.head.appendChild(j);
+  })();
   $('[data-fact-min]').textContent = 'от ' + money(Math.min.apply(null, A.SETS.map(function (s) { return s.price; })));
   // цифры первого экрана ведут к своему месту: цена — к расчёту бюджета, комплексы и блюда — в меню, «2 меню» — окно дня
   document.addEventListener('click', function (e) {
