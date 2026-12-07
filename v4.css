@@ -405,3 +405,9 @@ html { scrollbar-gutter: stable; }
 .faq details::details-content{height:0;overflow:clip;transition:height .28s ease,content-visibility .28s allow-discrete}
 .faq details[open]::details-content{height:auto}
 .faq summary::after{transition:transform .28s ease,top .28s ease}
+
+/* загрузка: пока меню не пришло, не показываем заготовку («…» вместо даты, пустое меню, а под ним калькулятор и форма) */
+.aba-wait .h4__top,.aba-wait .h4__h1,.aba-wait .h4__cd,.aba-wait .h4__facts,.aba-wait .h4__btns,.aba-wait .h4__vis{opacity:0}
+.aba-wait main > section:not(.h4),.aba-wait .ft{visibility:hidden}
+.aba-wait #menu{min-height:100vh}
+.h4__top,.h4__h1,.h4__cd,.h4__facts,.h4__btns,.h4__vis{transition:opacity .25s ease}
