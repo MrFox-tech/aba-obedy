@@ -114,6 +114,7 @@
     return ['DRINK', 'DESSERT'].map(function (p) { return partDish(d, p); }).filter(Boolean)
       .filter(function (x) { return !xs.some(function (y) { return y.id === x.id; }); });
   };
+  A.mainOf = function (xs) { return xs.filter(function (x) { return /^MAIN/.test(x.part); })[0] || xs[0]; };
   A.kcal = function (xs) { return xs.reduce(function (t, x) { return t + (x.calories || 0); }, 0); };
   A.dayDishes = function (d) { var seen = {}; return d.dishes.filter(function (x) { if (seen[x.id]) return false; seen[x.id] = 1; return true; }); };
   A.catList = function (c) { return PIECE.filter(function (x) { return catOf(x) === c; }); };

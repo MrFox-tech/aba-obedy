@@ -20,7 +20,7 @@
     $('[data-h-date]').textContent = cap(A.dayLong(d.date));
     $('[data-shift="-1"]').disabled = idx() <= 0;
     $('[data-shift="1"]').disabled = idx() >= A.DAYS.length - 1;
-    var main = xs[0], other = xs.slice(1, 3);
+    var main = A.mainOf(xs), other = xs.filter(function (x) { return x !== main; }).slice(0, 2);
     $('[data-vis]').innerHTML = (main ? '<button type="button" class="h4__ph h4__ph--1" data-dish="' + main.id + '">' + A.photo(main) +
       '<span class="h4__cap"><small>Второе · меню № ' + (st.v + 1) + '</small><b>' + esc(main.name) + '</b><span>' + A.meta(main) + '</span></span></button>' : '') +
       other.map(function (x, i) { return '<button type="button" class="h4__ph h4__ph--' + (i + 2) + '" data-dish="' + x.id + '" title="' + esc(x.name) + '">' + A.photo(x) + '</button>'; }).join('');
@@ -86,7 +86,7 @@
   }
   function seg() {
     var d = day();
-    return '<div class="seg">' + [0, 1].map(function (v) { var m = A.setDishes(FULL, d, v)[0]; return '<button type="button" data-v="' + v + '" class="' + (st.v === v ? 'is-on' : '') + '"><i>' + A.photo(m) + '</i>Меню № ' + (v + 1) + '</button>'; }).join('') + '</div>';
+    return '<div class="seg">' + [0, 1].map(function (v) { var m = A.mainOf(A.setDishes(FULL, d, v)); return '<button type="button" data-v="' + v + '" class="' + (st.v === v ? 'is-on' : '') + '"><i>' + A.photo(m) + '</i>Меню № ' + (v + 1) + '</button>'; }).join('') + '</div>';
   }
   function grp(t, sub, html, right) { return '<div class="grp"><div class="gh"><div class="gh__t"><h3>' + t + '</h3>' + (sub ? '<span>' + sub + '</span>' : '') + '</div>' + (right || '') + '</div>' + html + '</div>'; }
   function body() {
@@ -118,7 +118,7 @@
       var D = A.dt(d.date), mon = new Date(D); mon.setDate(D.getDate() - (D.getDay() + 6) % 7);
       if (A.ymd(mon) !== prev) { h += '<div class="wk4__sep">' + ['Эта неделя', 'Следующая неделя', 'Через две недели'][wn++] + '</div>'; prev = A.ymd(mon); }
       h += '<button type="button" class="wd' + (d.date === A.date ? ' is-on' : '') + (A.isOpen(d) ? '' : ' is-off') + '" data-go="' + d.date + '"><div class="wd__d"><b>' + A.WD[D.getDay()] + '</b>' + (A.relDay(d.date) ? '<span class="is-rel">' + A.relDay(d.date) + '</span>' : '') + '<span class="wd__dt' + (A.relDay(d.date) ? ' is-hid' : '') + '">' + D.getDate() + ' ' + A.MON_S[D.getMonth()] + '</span></div>' +
-        [0, 1].map(function (v) { var xs = A.setDishes(FULL, d, v), x = xs.filter(function (y) { return /^MAIN/.test(y.part); })[0] || xs[0]; return x ? '<div class="wd__m"><i>' + A.photo(x) + '</i><span><u>№' + (v + 1) + '</u> ' + esc(x.name) + '</span></div>' : ''; }).join('') + '</button>';
+        [0, 1].map(function (v) { var xs = A.setDishes(FULL, d, v), x = A.mainOf(xs); return x ? '<div class="wd__m"><i>' + A.photo(x) + '</i><span><u>№' + (v + 1) + '</u> ' + esc(x.name) + '</span></div>' : ''; }).join('') + '</button>';
     });
     $('[data-week]').innerHTML = h;
   }
