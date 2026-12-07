@@ -400,3 +400,8 @@ html { scrollbar-gutter: stable; }
   .faq__col:first-child details:nth-child(2){order:3}.faq__col:last-child details:nth-child(2){order:4}
   .faq__col:first-child details:nth-child(3){order:5}
 }
+/* частые вопросы: ответ раскрывается плавно, страница не дёргается (Chrome/Яндекс 131+; в остальных — как раньше, мгновенно) */
+.faq{interpolate-size:allow-keywords}
+.faq details::details-content{height:0;overflow:clip;transition:height .28s ease,content-visibility .28s allow-discrete}
+.faq details[open]::details-content{height:auto}
+.faq summary::after{transition:transform .28s ease,top .28s ease}
