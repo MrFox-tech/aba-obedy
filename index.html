@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Обеды в офис с доставкой — меню на каждый день | ABA-Catering</title>
+<meta name="description" content="Комплексные обеды и блюда поштучно с доставкой в офис по Москве. Меню на две недели вперёд, заказ на завтра до 15:00.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="variants.css?v=5">
+<link rel="stylesheet" href="v1.css?v=2">
+<link rel="stylesheet" href="v4.css?v=39">
+</head>
+<body class="v4">
+
+<header class="hd">
+  <div class="wrap hd__in">
+    <a class="hd__logo" href="https://aba-catering.ru/"><img src="assets/logo.svg" alt="ABA-Catering"></a>
+    <nav class="hd__nav">
+      <a href="https://aba-catering.ru/" class="hd__cat"><svg width="22" height="22" viewBox="0 0 25 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18h18M3 12h18M3 6h18"/></svg>Каталог</a>
+      <a href="https://aba-catering.ru/about/">О нас</a>
+      <a href="https://aba-catering.ru/sale">Акции</a>
+    </nav>
+    <div class="hd__r">
+      <div class="hd__ph"><a href="tel:+74993721222">+7 (499) 372-12-22</a><small>Москва и область</small></div>
+      <div class="hd__on">Сейчас на связи</div>
+      <button type="button" class="btn btn--line hd__call" data-scroll="#zayavka">Заказать звонок</button>
+      <button type="button" class="hd__cart" data-cart-open aria-label="Корзина">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>
+        <span class="hd__badge" data-cart-count>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="h4">
+    <video class="h4__bg" src="https://storage.yandexcloud.net/abacatering-content/Aba-Video-S-Obedami-2024-1.1.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <div class="wrap h4__in">
+      <div class="h4__t">
+        <nav class="crumbs"><a href="https://aba-catering.ru/">Главная</a><i></i><a href="https://aba-catering.ru/catering-v-ofis/">Кейтеринг в офис</a><i></i><span>Обеды в офис</span></nav>
+        <div class="h4__top"><div class="h4__lbl" data-h-rel>Меню на завтра</div><div class="h4__arr"><button type="button" class="r3a" data-shift="-1" aria-label="Предыдущий день"></button><button type="button" class="r3a r3a--r" data-shift="1" aria-label="Следующий день"></button></div></div>
+        <h1 class="h4__h1" data-h-date>…</h1>
+        <div class="h4__cd" data-cd></div>
+        <ul class="h4__facts">
+          <li><button type="button" data-fact="price"><b data-fact-min>от 270 ₽</b>комплексный обед<br>за персону</button></li>
+          <li><button type="button" data-fact="sets"><b data-fact-sets>5</b>комплексов<br>каждый день</button></li>
+          <li><button type="button" data-fact="day"><b>2</b>меню на выбор:<br>№ 1 и № 2</button></li>
+          <li><button type="button" data-fact="piece"><b data-fact-cnt>120+</b>блюд<br>поштучно</button></li>
+        </ul>
+        <div class="h4__btns"><button type="button" class="btn btn--red btn--lg" data-scroll="#menu">Выбрать обед <svg width="12" height="14" viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg></button><button type="button" class="btn btn--line btn--lg" data-scroll="#nedelya">Меню на 2 недели</button></div>
+      </div>
+      <div class="h4__vis" data-vis></div>
+    </div>
+  </section>
+
+  <section class="mn mn4" id="menu">
+    <div class="wrap">
+      <div class="mn__head">
+        <div class="ttl"><img src="assets/title-pic.svg" alt=""><h2 data-mn-title>Меню</h2></div>
+        <div class="mn__dl" data-mn-dl></div>
+      </div>
+      <div class="dt-w sw"><div class="dt" data-days></div></div>
+      <div class="cl-w sw"><div class="cl" data-tabs></div></div>
+      <div class="closed" data-closed hidden></div>
+      <div class="fade" data-body></div>
+      <p class="mn__src" data-src></p>
+    </div>
+  </section>
+
+  <section class="wk4" id="nedelya">
+    <div class="wrap">
+      <div class="wk4__h"><div class="ttl"><img src="assets/title-pic.svg" alt=""><h2>Меню на две недели</h2></div>
+        <div class="wk4__tools"><button type="button" class="btn btn--soft" data-copy-week>Скопировать для коллег</button><button type="button" class="btn btn--soft" data-print>Распечатать</button><span class="r3w__ok" data-copy-ok hidden>Скопировано ✓</span></div></div>
+      <div class="wk4__g" data-week></div>
+    </div>
+  </section>
+
+  <section class="k4">
+    <div class="wrap k4__in">
+      <div><h2 class="big">Сколько стоят обеды для&nbsp;офиса</h2><p class="k4__sub">Прикиньте бюджет: число сотрудников, период и комплекс</p></div>
+      <div class="r3k__box" data-k></div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <div class="ttl"><img src="assets/title-pic.svg" alt=""><h2>Частые вопросы</h2></div>
+      <div class="faq__list">
+        <details><summary>До скольки можно заказать на завтра?</summary><p>До <span data-cut-time>15:00</span> предыдущего дня. Позже приём на этот день закрывается — выберите следующий.</p></details>
+        <details><summary>Меню каждый день разное?</summary><p>Да. Кухня готовит по меню на две недели: на каждый день — пять комплексов в двух вариантах. Блюда поштучно можно заказать в любой день.</p></details>
+        <details><summary>Чем отличаются варианты 1 и 2?</summary><p>Составом: у каждого варианта своё второе, суп и салат. Цена комплекса одна. Можно заказать оба варианта в нужном количестве.</p></details>
+        <details><summary>Можно заказать не комплекс, а отдельные блюда?</summary><p>Да. Внизу меню — блюда поштучно с ценой, весом и КБЖУ. Добавляйте в корзину вместе с комплексами.</p></details>
+        <details><summary>Где посмотреть состав и калорийность?</summary><p>Нажмите на блюдо — откроется карточка с составом, весом, калорийностью, белками, жирами и углеводами.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-sec" id="zayavka">
+    <div class="wrap">
+      <form class="lead" data-lead>
+        <h2>Заказать комплексные обеды</h2>
+        <p class="lead__sub">Перезвоним, уточним меню и график доставки</p>
+        <div class="lead__grid">
+          <input name="name" placeholder="Имя" autocomplete="name">
+          <input name="phone" placeholder="+7 (___) ___-__-__" inputmode="tel" required autocomplete="tel">
+          <input name="persons" placeholder="Количество персон" inputmode="numeric">
+          <input name="date" placeholder="С какого дня">
+        </div>
+        <div class="lead__row"><button class="btn btn--red" type="submit">Отправить</button><span class="lead__pd">Нажимая кнопку «Отправить», я соглашаюсь с <a href="https://aba-catering.ru/politika-konfidencialnosti/">политикой конфиденциальности</a></span></div>
+        <div class="lead__ok" hidden>Спасибо! Скоро перезвоним.</div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft__in">
+    <div class="ft__brand"><img src="assets/logo.svg" alt="ABA-Catering"><span>© 2026 услуги кейтеринга</span></div>
+    <ul class="ft__col"><li><a href="https://aba-catering.ru/">Кейтеринг меню</a></li><li><a href="https://aba-catering.ru/">Иммерсивный кейтеринг</a></li><li><a href="https://aba-catering.ru/">Кулинарные мастер-классы</a></li><li><a href="https://aba-catering.ru/">Выездной бар</a></li><li><a href="https://aba-catering.ru/catering-v-ofis/">Кейтеринг в офис</a></li></ul>
+    <ul class="ft__col"><li><a href="https://aba-catering.ru/contacts/">Контакты</a></li><li><a href="https://aba-catering.ru/about/">Наша команда</a></li><li><a href="https://aba-catering.ru/stories/">Сторис</a></li></ul>
+    <ul class="ft__col ft__ct"><li><a href="tel:+74993721222">+7 (499) 372-12-22</a><small>Москва и область</small></li><li><a href="mailto:hello@aba-catering.ru">hello@aba-catering.ru</a></li><li>г. Москва, пр. Егорьевский, д.2а, стр.10</li></ul>
+  </div>
+</footer>
+
+<!-- корзина -->
+<div class="bar" data-bar hidden>
+  <div class="wrap bar__in"><span class="bar__t" data-bar-t></span><button type="button" class="btn btn--red" data-cart-open>Оформить заказ</button></div>
+</div>
+<div class="ov" data-ov hidden></div>
+<aside class="cart" data-cart aria-hidden="true">
+  <div class="cart__hd"><b>Ваш заказ</b><button type="button" class="x" data-cart-close aria-label="Закрыть"></button></div>
+  <div class="cart__body" data-cart-body></div>
+  <div class="cart__ft" data-cart-ft></div>
+</aside>
+<div class="md" data-md hidden><div class="md__box" data-md-box></div></div>
+
+<script src="menu-pub.js"></script>
+<script src="foto/map.js?v=1796644233"></script>
+<script src="boot.js?v=1" data-run="core.js?v=8 v4.js?v=28"></script>
+</body>
+</html>

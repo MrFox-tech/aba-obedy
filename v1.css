@@ -1,0 +1,63 @@
+/* Вариант 1 «Каталог ABA»: вкладки дней, плитка комплексов № 1/№ 2 с бирками состава, блюда плиткой «фото сверху» */
+.mn1 .mn__head{margin-bottom:18px}
+.dt-w{border-bottom:1px solid var(--line)}
+.dt{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
+.dt::-webkit-scrollbar{display:none}
+.dt button{flex:none;position:relative;padding:10px 0 14px;font-size:16px;color:var(--txt);text-align:left}
+.dt button b{font-weight:700;color:var(--ink);text-transform:capitalize}
+.dt button small{display:block;font-size:11px;color:var(--red);font-weight:700;min-height:14px}
+.dt button.is-off{opacity:.4}
+.dt button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:2px;background:var(--red);transform:scaleX(0);transition:transform .2s}
+.dt button.is-on::after,.dt button:hover::after{transform:none}
+.dt button.is-on{color:var(--ink)}
+.dt .wk{flex:none;align-self:center;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding-left:10px;border-left:1px solid var(--line)}
+/* разделы — как «tag-cat-link» ABA: пилюля с круглой картинкой */
+.cl{position:sticky;top:72px;z-index:10;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -32px;padding:16px 32px;background:var(--gray)}
+.cl::-webkit-scrollbar{display:none}
+.cl button{flex:none;display:flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 6px;border-radius:40px;background:#fff;font-weight:700;font-size:14px;border:2px solid transparent}
+.cl button:hover{border-color:var(--line)}
+.cl button.is-on{background:var(--ink);color:#fff}
+.cl i{width:36px;height:36px;border-radius:50%;overflow:hidden;background:var(--gray);flex:none}
+.cl i img,.cl i .noph{width:100%;height:100%;object-fit:cover}
+.cl i .noph img{width:18px!important;height:18px!important}
+.cl i.ic{display:grid;place-items:center;background:var(--red)}
+.cl i.ic img{width:20px;height:20px;filter:brightness(0) invert(1)}
+/* комплексы: колонки по типу, строки — № 1 и № 2 */
+.k1{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:auto auto;grid-auto-flow:column;gap:20px 16px}
+.k1 article{display:flex;flex-direction:column;background:#fff;border-radius:6px;overflow:hidden;cursor:pointer;transition:transform .15s}
+.k1 article:hover{transform:translateY(-3px)}
+.k1__p{position:relative;aspect-ratio:3/2;background:#fff}
+.k1__m{position:absolute;inset:0;display:grid;gap:2px;background:#fff}
+.k1__m img,.k1__m .noph{width:100%;height:100%;object-fit:cover;min-height:0}
+.k1__m.n2{grid-template-columns:1fr 1fr}
+.k1__m.n3{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.k1__m.n3 > :first-child{grid-row:1/3}
+.k1__m.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.k1__n{z-index:1;position:absolute;left:10px;top:10px;padding:3px 9px;border-radius:4px;background:var(--ink);color:#fff;font-size:12px;font-weight:700}
+.k1__hit{z-index:1;position:absolute;right:10px;top:10px;padding:3px 9px;border-radius:4px;background:var(--red);color:#fff;font-size:12px;font-weight:700}
+.k1__b{flex:1;display:flex;flex-direction:column;padding:14px 16px 16px}
+.k1__t{font-size:17px;font-weight:700}
+.k1__s{font-size:12px;color:var(--mute);margin:2px 0 10px}
+.k1__f{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pr{font-size:15px;white-space:nowrap}
+.pr b{font-size:17px}
+.pr span{font-size:12px;color:var(--mute)}
+.k1__f .btn{height:36px;padding:0 14px;font-size:14px}
+/* блюда плиткой */
+.d1{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.d1 article{display:flex;flex-direction:column;background:#fff;border-radius:6px;overflow:hidden}
+.d1__p{aspect-ratio:4/3;background:#fff;cursor:zoom-in}
+.d1__p img,.d1__p .noph{width:100%;height:100%;object-fit:cover}
+.d1__b{flex:1;display:flex;flex-direction:column;padding:12px 14px 14px}
+.d1__b .dish__n{font-size:15px}
+.d1__b .dish__m{margin-top:4px}
+.d1__f{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.d1__f .btn{height:34px;padding:0 12px;font-size:13px}
+.d1__f .qty{height:34px}.d1__f .qty button{width:26px}.d1__f .qty input{width:24px;font-size:14px}
+@media (max-width:1280px){.d1{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:1100px){.k1{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-flow:row}.d1{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){
+  .cl{top:60px;margin:0 -16px;padding:12px 16px}
+  .dt{gap:20px}
+  .k1{gap:10px}.k1__b{padding:10px 10px 12px}.k1__t{font-size:15px}.k1 .tgs{display:none}.k1__f{flex-direction:column;align-items:stretch}.k1__f .btn{width:100%}
+  .d1{grid-template-columns:1fr 1fr;gap:10px}.d1__b{padding:10px}.d1__f{flex-direction:column;align-items:stretch}.d1__f .btn,.d1__f .qty{width:100%}.d1__f .qty input{flex:1}
+}
