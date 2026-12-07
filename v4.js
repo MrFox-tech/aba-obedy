@@ -112,16 +112,29 @@
   }
 
   /* неделя */
+  // на телефоне недели — вкладками (data-wk у дней), дни списком; на ПК видны все недели сразу
+  var WK_T = ['Эта неделя', 'Следующая неделя', 'Через две недели'], WK_S = ['Эта неделя', 'Следующая', 'Через две'];
   function week() {
-    var prev = null, h = '', wn = 0;
+    var prev = null, h = '', wn = 0, tabs = [], cur = 0;
     A.DAYS.forEach(function (d) {
       var D = A.dt(d.date), mon = new Date(D); mon.setDate(D.getDate() - (D.getDay() + 6) % 7);
-      if (A.ymd(mon) !== prev) { h += '<div class="wk4__sep">' + ['Эта неделя', 'Следующая неделя', 'Через две недели'][wn++] + '</div>'; prev = A.ymd(mon); }
-      h += '<button type="button" class="wd' + (d.date === A.date ? ' is-on' : '') + (A.isOpen(d) ? '' : ' is-off') + '" data-go="' + d.date + '"><div class="wd__d"><b>' + A.WD[D.getDay()] + '</b>' + (A.relDay(d.date) ? '<span class="is-rel">' + A.relDay(d.date) + '</span>' : '') + '<span class="wd__dt' + (A.relDay(d.date) ? ' is-hid' : '') + '">' + D.getDate() + ' ' + A.MON_S[D.getMonth()] + '</span></div>' +
+      if (A.ymd(mon) !== prev) { h += '<div class="wk4__sep">' + WK_T[wn] + '</div>'; tabs.push({ t: WK_S[wn], a: D, b: D }); wn++; prev = A.ymd(mon); }
+      tabs[wn - 1].b = D; if (d.date === A.date) cur = wn - 1;
+      h += '<button type="button" data-wk="' + (wn - 1) + '" class="wd' + (d.date === A.date ? ' is-on' : '') + (A.isOpen(d) ? '' : ' is-off') + '" data-go="' + d.date + '"><div class="wd__d"><b>' + A.WD[D.getDay()] + '</b>' + (A.relDay(d.date) ? '<span class="is-rel">' + A.relDay(d.date) + '</span>' : '') + '<span class="wd__dt' + (A.relDay(d.date) ? ' is-hid' : '') + '">' + D.getDate() + ' ' + A.MON_S[D.getMonth()] + '</span></div>' +
         [0, 1].map(function (v) { var xs = A.setDishes(FULL, d, v), x = A.mainOf(xs); return x ? '<div class="wd__m"><i>' + A.photo(x) + '</i><span><u>№' + (v + 1) + '</u> ' + esc(x.name) + '</span></div>' : ''; }).join('') + '</button>';
     });
     $('[data-week]').innerHTML = h;
+    $('[data-week]').dataset.wkOn = cur;
+    $('[data-wk-tabs]').innerHTML = tabs.map(function (t, i) {
+      var r = t.a.getDate() + (t.a.getMonth() !== t.b.getMonth() ? ' ' + A.MON_S[t.a.getMonth()] : '') + (t.b > t.a ? '–' + t.b.getDate() : '') + ' ' + A.MON_S[t.b.getMonth()];
+      return '<button type="button" data-wk-tab="' + i + '" class="' + (i === cur ? 'is-on' : '') + '">' + t.t + '<small>' + r + '</small></button>';
+    }).join('');
   }
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-wk-tab]'); if (!el) return;
+    $('[data-week]').dataset.wkOn = el.dataset.wkTab;
+    A.$$('[data-wk-tab]').forEach(function (b) { b.classList.toggle('is-on', b === el); });
+  });
   function weekText() {
     return A.DAYS.map(function (d) {
       return A.dayShort(d.date) + '\n' + [0, 1].map(function (v) { return '  Меню № ' + (v + 1) + ': ' + A.setDishes(FULL, d, v).map(function (x) { return x.name; }).join(', '); }).join('\n');

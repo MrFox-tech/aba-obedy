@@ -364,3 +364,18 @@ html { scrollbar-gutter: stable; }
   .k4__in{grid-template-columns:minmax(0,1fr)}.r3k__box{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:760px){.wd__d{flex-wrap:wrap;row-gap:0}} /* узкая карточка дня: «сегодня»/дата под названием, а не в соседнюю карточку */
+
+/* телефон: «Меню на две недели» — вкладки недель, дни списком вместо ленты вбок */
+.wk4__tabs{display:none}
+@media (max-width:760px){
+  .wk4__tabs{display:flex;gap:6px;margin:-8px 0 12px}
+  .wk4__tabs button{flex:1 1 0;min-width:0;padding:8px 6px;border-radius:10px;background:var(--gray);font-weight:700;font-size:13px;line-height:1.2;color:var(--ink)}
+  .wk4__tabs button small{display:block;font-weight:400;font-size:11px;color:var(--mute);margin-top:2px}
+  .wk4__tabs button.is-on{background:var(--ink);color:#fff}.wk4__tabs button.is-on small{color:#cfcfcf}
+  .wk4__g{grid-template-columns:minmax(0,1fr)!important;overflow:visible!important;gap:8px!important;padding:0!important}
+  .wk4__sep{display:none}
+  .wk4__g[data-wk-on="0"] .wd:not([data-wk="0"]),.wk4__g[data-wk-on="1"] .wd:not([data-wk="1"]),.wk4__g[data-wk-on="2"] .wd:not([data-wk="2"]){display:none}
+  .wd{gap:8px;padding:10px 12px}
+  .wd__d{flex-wrap:nowrap}.wd__d b{font-size:16px}.wd__dt.is-hid{display:none}
+  .wd__m{font-size:13px}.wd__m i{width:44px;height:33px}
+}
