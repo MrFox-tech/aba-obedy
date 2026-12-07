@@ -408,11 +408,11 @@ html { scrollbar-gutter: stable; }
 
 /* загрузка: пока меню не пришло, первый экран с текстом и кнопками виден сразу; прячем только то, что приходит с меню
    (дата, таймер, цифры, фото) и всё ниже первого экрана — заготовка меню, калькулятор, форма */
-.aba-wait [data-h-rel],.aba-wait [data-h-date],.aba-wait [data-cd],.aba-wait [data-fact-min],.aba-wait [data-fact-sets],.aba-wait [data-fact-cnt]{color:transparent!important;background:rgba(255,255,255,.14)!important;border-radius:8px;width:fit-content;animation:abaSk 1s ease-in-out infinite alternate}
-.aba-wait [data-h-date]{width:min(100%,9em)}
-.aba-wait [data-cd]{width:min(100%,380px);min-height:31px}
-@media (max-width:760px){.aba-wait [data-cd]{min-height:22px}}
-.aba-wait [data-vis]{visibility:hidden}
+.aba-hw [data-h-rel],.aba-hw [data-h-date],.aba-hw [data-cd],.aba-hw [data-fact-min],.aba-hw [data-fact-sets],.aba-hw [data-fact-cnt]{color:transparent!important;background:rgba(255,255,255,.14)!important;border-radius:8px;width:fit-content;animation:abaSk 1s ease-in-out infinite alternate}
+.aba-hw [data-h-date]{width:min(100%,9em)}
+.aba-hw [data-cd]{width:min(100%,380px);min-height:31px}.aba-hw [data-cd] *{visibility:hidden}
+@media (max-width:760px){.aba-hw [data-cd]{min-height:22px}}
+.aba-hw [data-vis]{visibility:hidden}
 @keyframes abaSk{from{opacity:.45}to{opacity:1}}
 .aba-wait main > section:not(.h4),.aba-wait .ft{visibility:hidden}
 .aba-wait #menu{min-height:100vh}

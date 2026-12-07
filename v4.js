@@ -380,6 +380,8 @@
     scrollTo({ top: g.getBoundingClientRect().top + scrollY - 150, behavior: 'smooth' });
   });
   if (A.date) { all(); calc(); setInterval(tick, 1000); }
+  // заглушки первого экрана снимаются в ту же отрисовку, что и данные; меню ниже — когда дорисуется
+  document.documentElement.classList.remove('aba-hw');
   // заготовка страницы спрятана, пока меню не отрисовано (all() дорисовывает тело через 120 мс)
   setTimeout(function () { document.documentElement.classList.remove('aba-wait'); }, 160);
   A.start();
