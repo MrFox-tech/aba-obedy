@@ -406,8 +406,8 @@ html { scrollbar-gutter: stable; }
 .faq details[open]::details-content{height:auto}
 .faq summary::after{transition:transform .28s ease,top .28s ease}
 
-/* загрузка: пока меню не пришло, не показываем заготовку («…» вместо даты, пустое меню, а под ним калькулятор и форма) */
-.aba-wait .h4__top,.aba-wait .h4__h1,.aba-wait .h4__cd,.aba-wait .h4__facts,.aba-wait .h4__btns,.aba-wait .h4__vis{opacity:0}
+/* загрузка: пока меню не пришло, первый экран с текстом и кнопками виден сразу; прячем только то, что приходит с меню
+   (дата, таймер, цифры, фото) и всё ниже первого экрана — заготовка меню, калькулятор, форма */
+.aba-wait [data-h-rel],.aba-wait [data-h-date],.aba-wait [data-cd],.aba-wait [data-fact-min],.aba-wait [data-fact-sets],.aba-wait [data-fact-cnt],.aba-wait [data-vis]{visibility:hidden}
 .aba-wait main > section:not(.h4),.aba-wait .ft{visibility:hidden}
 .aba-wait #menu{min-height:100vh}
-.h4__top,.h4__h1,.h4__cd,.h4__facts,.h4__btns,.h4__vis{transition:opacity .25s ease}
