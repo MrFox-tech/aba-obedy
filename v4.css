@@ -363,3 +363,4 @@ html { scrollbar-gutter: stable; }
   .h4__cap small{font-size:9.5px}.h4__cap b{font-size:12px;line-height:1.2}.h4__cap span{display:none}
   .k4__in{grid-template-columns:minmax(0,1fr)}.r3k__box{grid-template-columns:minmax(0,1fr)}
 }
+@media (max-width:760px){.wd__d{flex-wrap:wrap;row-gap:0}} /* узкая карточка дня: «сегодня»/дата под названием, а не в соседнюю карточку */
