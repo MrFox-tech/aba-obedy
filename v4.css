@@ -543,3 +543,12 @@ button,.qty input,[data-dkq]{touch-action:manipulation}
   .kc__d button:hover{background:none}
   .md__in .tg:hover{background:var(--gray);color:inherit}
 }
+
+/* телефон: «К обеду в этот день» в два ряда (08.12) — подпись сверху, допы рядом по половине ширины */
+@media (max-width:760px){
+  .dm4__x{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+  .dm4__x > b{grid-column:1/-1;margin:0}
+  .dm4__xi{min-width:0;padding:5px 10px 5px 5px;border-radius:10px;font-size:12.5px;line-height:1.2;text-align:left}
+  .dm4__xi span{flex:1;min-width:0}
+  .dm4__xi em{white-space:nowrap}
+}
