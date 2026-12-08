@@ -66,7 +66,8 @@
   function setTile(s, d) {
     var v = s.v[st.v] ? st.v : 0, xs = A.setDishes(s, d, v), open = A.isOpen(d), g = grams(xs);
     var cover = A.setCover(s.key);
-    var pic = cover ? '<img src="' + esc(cover) + '" alt="' + esc(s.title) + '" loading="lazy">' : '<div class="k1__m n' + Math.min(xs.length, 4) + '">' + xs.slice(0, 4).map(function (x) { return A.photo(x); }).join('') + '</div>';
+    var pic = cover ? '<img src="' + esc(cover) + '" alt="' + esc(s.title) + '" loading="lazy">' : '<div class="k1__m n' + Math.min(xs.length, 4) + '">' + xs.slice(0, 4).map(function (x) { return A.photo(x); }).join('') + '</div>' +
+      (xs.length > 1 ? '<span class="k4t__dots">' + xs.slice(0, 4).map(function (x, i) { return '<i' + (i ? '' : ' class="is-on"') + '></i>'; }).join('') + '</span>' : '');
     return '<article class="k4t" data-open-set="' + s.key + '">' +
       '<div class="k4t__p">' + pic + (s.v[1] ? '<span class="k1__n">Меню № ' + (v + 1) + '</span>' : '') + (/хит/i.test(s.title) ? '<span class="k1__hit">Хит</span>' : '') + '</div>' +
       '<div class="k4t__b"><div class="k4t__t">' + esc(s.title) + '</div><div class="k4t__s">' + esc(s.sub) + '</div>' +
@@ -75,6 +76,13 @@
       '<div class="k4t__f"><span class="pr"><b>' + money(s.price) + '</b> <span>/ за персону</span></span>' +
       '<button type="button" class="btn btn--red" data-buy-set="' + s.key + '"' + (open ? '' : ' disabled') + '>' + (open ? 'В корзину' : 'Закрыто') + '</button></div></div></article>';
   }
+  // телефон: фото комплекса листаются по одному (08.12) — точки за листанием
+  document.addEventListener('scroll', function (e) {
+    var m = e.target;
+    if (!m.classList || !m.classList.contains('k1__m')) return;
+    var i = Math.round(m.scrollLeft / m.clientWidth), ds = m.parentNode.querySelectorAll('.k4t__dots i');
+    for (var j = 0; j < ds.length; j++) ds[j].classList.toggle('is-on', j === i);
+  }, true);
   function dishTile(x, d, label) {
     var open = A.isOpen(d), k = 'dish|' + d.date + '|' + x.id, line = A.findLine(k);
     var b = !open ? '<button type="button" class="btn btn--out" disabled>Закрыто</button>' : line ? A.qtyHtml(line.q, k) : '<button type="button" class="btn btn--out" data-buy-dish="' + x.id + '">В корзину</button>';

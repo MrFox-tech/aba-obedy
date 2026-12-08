@@ -437,3 +437,14 @@ html { scrollbar-gutter: stable; }
 }
 /* ленты дат, разделов и комплексов листаются только вбок: overflow-x:auto даёт и вертикальную прокрутку, на iPhone ленту тянуло пальцем вверх-вниз (08.12) */
 .dt,.cl,.mn4 .d1.row,.wk4__g{overflow-y:hidden;overscroll-behavior-x:contain}
+
+/* телефон: фото комплекса — слайдер по одному кадру вместо коллажа из 2–4 мелких (08.12, пользователь) */
+.k4t__dots{display:none}
+@media (max-width:760px){
+  .k4t__p .k1__m{display:flex;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;background:#1a1a1a}
+  .k4t__p .k1__m::-webkit-scrollbar{display:none}
+  .k4t__p .k1__m > *{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+  .k4t__dots{position:absolute;left:0;right:0;bottom:8px;z-index:1;display:flex;justify-content:center;gap:5px;pointer-events:none}
+  .k4t__dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);transition:background .2s,width .2s}
+  .k4t__dots i.is-on{width:14px;border-radius:3px;background:#fff}
+}
