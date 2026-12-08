@@ -3,6 +3,9 @@
   var A = window.ABA, $ = A.$, esc = A.esc, money = A.money;
   var st = { tab: 'all', v: 0, sm: null, k: { ppl: 20, days: 21, set: 'maxi' } };
   var qd = new URLSearchParams(location.search).get('date');
+  // 08.12 выбор вида блока цифр первого экрана: ?hf=1|2|3 (по умолчанию 1)
+  var hf = new URLSearchParams(location.search).get('hf');
+  if (/^[123]$/.test(hf || '')) document.documentElement.classList.replace('hf1', 'hf' + hf);
   if (qd && A.dayByDate(qd)) A.date = qd;
   var FULL = A.SETS[A.SETS.length - 1];
   var ICON = {};
@@ -358,6 +361,8 @@
   A.onChange = function () { if (A.date) body(); };
   $('[data-fact-cnt]').textContent = A.PIECE.length;
   $('[data-fact-sets]').textContent = A.SETS.length;
+  $('[data-fact-cnt-w]').textContent = A.plural(A.PIECE.length, 'блюдо', 'блюда', 'блюд').split(' ')[1];
+  $('[data-fact-sets-w]').textContent = A.plural(A.SETS.length, 'комплекс', 'комплекса', 'комплексов').split(' ')[1];
   // разметка для поиска: комплексные обеды с ценой «от–до» (цены — из того же меню, что и на странице)
   (function () {
     var ps = A.SETS.map(function (s) { return +s.price; }).filter(function (n) { return n > 0; }); if (!ps.length) return;

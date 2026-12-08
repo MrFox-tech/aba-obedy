@@ -422,3 +422,37 @@ html { scrollbar-gutter: stable; }
 .h4__dlv svg{flex:none;color:var(--red)}.h4__dlv b{color:#fff;font-weight:700}
 @media (max-width:760px){.h4__dlv{margin-top:10px;padding:6px 12px 6px 10px;font-size:13px;gap:8px}.h4__dlv svg{width:18px;height:18px}}
 @media (max-width:760px){.faq__col:last-child details:nth-child(3){order:6}}
+
+/* блок цифр первого экрана, 08.12 — три вида на выбор (класс hf1/hf2/hf3 на <html>) */
+.h4__facts button > span{display:block}
+.h4__fi{display:none}
+.hf1 .h4__facts,.hf2 .h4__facts{grid-template-columns:repeat(4,minmax(0,1fr));max-width:660px}
+.hf1 .h4__facts button,.hf2 .h4__facts button{margin:0;width:100%;height:100%}
+.hf1 .h4__facts b,.hf2 .h4__facts b{font-size:24px;margin-bottom:6px}
+.hf1 .h4__facts button > span,.hf2 .h4__facts button > span{font-size:12.5px;line-height:1.3}
+/* 1 — карточки */
+.hf1 .h4__facts{gap:10px}
+.hf1 .h4__facts button{padding:14px 16px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.05)}
+.hf1 .h4__facts button:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+/* 2 — одна панель с разделителями */
+.hf2 .h4__facts{gap:0;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.05);overflow:hidden}
+.hf2 .h4__facts li + li{border-left:1px solid rgba(255,255,255,.12)}
+.hf2 .h4__facts button{padding:16px 18px;border-radius:0}
+/* 3 — список с иконками, два в ряд */
+.hf3 .h4__facts{grid-template-columns:repeat(2,max-content);gap:16px 40px}
+.hf3 .h4__facts button{display:grid;grid-template-columns:42px auto;column-gap:12px;align-items:center;margin:-6px -8px;padding:6px 8px}
+.hf3 .h4__fi{display:grid;place-items:center;grid-row:span 2;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.08);color:var(--red)}
+.hf3 .h4__facts b{font-size:22px}.hf3 .h4__facts button > span{font-size:13px}
+@media (max-width:760px){
+  .hf1 .h4__facts,.hf2 .h4__facts{grid-template-columns:1fr 1fr}
+  .hf1 .h4__facts{gap:8px}.hf1 .h4__facts button{padding:10px 12px;border-radius:10px}
+  .hf2 .h4__facts button{padding:10px 12px}
+  .hf2 .h4__facts li:nth-child(3){border-left:0}.hf2 .h4__facts li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}
+  .hf1 .h4__facts b,.hf2 .h4__facts b{font-size:20px;margin-bottom:4px}
+  .hf1 .h4__facts button > span,.hf2 .h4__facts button > span{font-size:11.5px}
+  .hf3 .h4__facts{grid-template-columns:1fr 1fr;gap:12px 10px}
+  .hf3 .h4__facts button{grid-template-columns:32px auto;column-gap:8px;margin:-4px;padding:4px}
+  .hf3 .h4__fi{width:32px;height:32px}.hf3 .h4__fi svg{width:16px;height:16px}
+  .hf3 .h4__facts b{font-size:18px}.hf3 .h4__facts button > span{font-size:11.5px}
+}
+.hf1 .h4__facts button,.hf2 .h4__facts button{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}
