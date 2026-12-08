@@ -527,3 +527,19 @@ button,.qty input,[data-dkq]{touch-action:manipulation}
   .dk__s{min-height:0;margin-top:6px}
   .dm4__ft{position:sticky;bottom:0;z-index:4;background:#fff;margin:16px -18px -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 }
+
+/* сенсорные экраны: эффекты наведения не залипают после касания (08.12, iPhone: подчёркнуты две даты сразу) */
+@media (hover:none){
+  .dt button:not(.is-on):hover::after{transform:scaleX(0)}
+  .cl button:not(.is-on):hover,.wd:not(.is-on):hover{border-color:transparent}
+  .k1 article:hover,.mn4 .d1 article:hover,.h4__ph:hover{transform:none}
+  .mn4 .d1 article:hover .d1__p img{transform:none}
+  .h4__facts button:hover{background:none}.h4__facts button:hover b{color:inherit}
+  .btn--out:not(:disabled):hover,.dk__b button:not(.is-ok):hover,.dm4 .dk__b button:not(.is-ok):hover{background:#fff;color:var(--red)}
+  .gh__all:hover,.rn:hover,.sa:hover{background:#fff;color:inherit}
+  .sa:hover{border-color:var(--line)}.rn:hover::after,.sa:hover::after{border-color:var(--ink)}
+  .dm4__i:not(.is-in):hover{background:none}
+  .dm4 .dk:not(.is-sel):hover{background:var(--gray)}
+  .kc__d button:hover{background:none}
+  .md__in .tg:hover{background:var(--gray);color:inherit}
+}
