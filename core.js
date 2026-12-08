@@ -210,7 +210,7 @@
 
   /* карточка блюда; A.date — день, выбранный в варианте */
   A.date = null;
-  var openModal = A.openModal = function (html) { $('[data-md-box]').style.minHeight = ''; $('[data-md-box]').classList.remove('is-dish'); $('[data-md-box]').innerHTML = '<button type="button" class="x" data-md-close aria-label="Закрыть"></button>' + html; $('[data-md]').hidden = false; document.body.style.overflow = 'hidden'; };
+  var openModal = A.openModal = function (html) { $('[data-md-box]').style.minHeight = ''; $('[data-md-box]').classList.remove('is-dish'); $('[data-md-box]').innerHTML = '<button type="button" class="x" data-md-close aria-label="Закрыть"></button>' + html; $('[data-md]').hidden = false; $('[data-md-box]').scrollTop = 0; document.body.style.overflow = 'hidden'; };
   var closeModal = A.closeModal = function () { $('[data-md]').hidden = true; if (!$('[data-cart]').classList.contains('is-open')) document.body.style.overflow = ''; };
   A.kbju = function (x) {
     var kb = [['ккал', x.calories], ['белки, г', x.protein], ['жиры, г', x.fat], ['углеводы, г', x.carbs]];

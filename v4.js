@@ -256,6 +256,8 @@
       '<div class="sm__row"><span class="pr"><b>' + money(sum) + '</b> <span>/ за персону</span>' + '</span>' + (open ? A.qtyHtml(st.sm.q, 'sm') + '<button type="button" class="btn btn--red" data-sm-buy>В корзину</button>' : '<span class="dish__m">Приём закрыт</span>') + '</div>' + (st.sm.q > 1 ? '<div class="sm__tot">' + A.plural(st.sm.q, 'персона', 'персоны', 'персон') + ' × ' + money(sum) + ' = <b>' + money(sum * st.sm.q) + '</b></div>' : '') + '</div>' +
       '<ul class="sm__list">' + xs.map(function (x) { return '<li><button type="button" data-dish="' + x.id + '">' + esc(x.name) + '</button><small>' + A.meta(x) + '</small></li>'; }).join('') + '</ul></div></div>');
     box.classList.add('is-wide');
+    // телефон: цена и «В корзину» — последним в окне, чтобы прилипали к низу шторки (08.12)
+    if (matchMedia('(max-width:760px)').matches) { var row = box.querySelector('.sm__row'); if (row) box.querySelector('.sm').appendChild(row); }
     box.style.minHeight = re ? h + 'px' : ''; if (re) box.scrollTop = sc;
   }
 
