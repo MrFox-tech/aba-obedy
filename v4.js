@@ -152,7 +152,28 @@
   /* калькулятор */
   // окно дня из «Меню на две недели»: меню № 1 и № 2, добавки дня, состав комплексов; страница остаётся на месте
   // под кнопкой «+ № N» — «в корзине: 2» (07.12: «+ № 2 · 3» на кнопке и общая строка над кнопками путали)
-  function dkN(ds, k, v) { var n = A.setCount(ds, k, v); return n ? 'в корзине: ' + n : ''; }
+  // 08.12 (пользователь): количество комплекса — и руками: поле под «+ № N», 30 обедов вписать сразу
+  function dkQ(ds, k, v) {
+    var n = A.setCount(ds, k, v);
+    return '<label class="dk__n' + (n ? ' is-on' : '') + '"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="0" data-dkq="' + k + ':' + v + '" value="' + (n || '') + '" aria-label="Количество, Меню № ' + (v + 1) + '"> шт.</label>';
+  }
+  // вписали число: ставим ровно столько (строки с добавками не трогаем — их вычитаем из итога)
+  function dkSet(inp, fin) {
+    var pk = inp.dataset.dkq.split(':'), v = +pk[1], raw = inp.value.replace(/\D/g, '');
+    if (raw !== inp.value) inp.value = raw;
+    if (raw === '' && !fin) return;
+    var want = Math.min(999, +raw || 0), all = A.setCount(modalDay, pk[0], v);
+    var plain = A.findLine(A.lineKey({ t: 'set', d: modalDay, k: pk[0], v: v, a: [] }));
+    var other = all - (plain ? plain.q : 0);
+    A.setSetQty(modalDay, pk[0], v, Math.max(0, want - other));
+    var n = A.setCount(modalDay, pk[0], v);
+    if (fin) inp.value = n || '';
+    inp.parentNode.classList.toggle('is-on', n > 0);
+  }
+  document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('[data-dkq]')) dkSet(e.target, false); });
+  document.addEventListener('change', function (e) { if (e.target.matches && e.target.matches('[data-dkq]')) dkSet(e.target, true); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-dkq]')) e.target.blur(); });
+  document.addEventListener('focusin', function (e) { if (e.target.matches && e.target.matches('[data-dkq]')) e.target.select(); });
   // клик по комплексу: его блюда в «Меню № 1/№ 2» яркие, остальные бледнеют; «+ № N» — только колонка N.
   // 07.12 сперва было по наведению — пользователь: «лучше по клику». card = null — снять подсветку.
   function dkLight(card, btn) {
@@ -188,7 +209,7 @@
           '<div class="dk__s">' + s.v[0].map(function (p) { return T[A.base(p)] || ''; }).filter(Boolean).join(' + ') + '</div>' +
           '<div class="dk__k">' + grams(xs) + ' г · ' + A.kcal(xs) + ' ккал</div>' +
           (open ? '<div class="dk__b">' + (s.v[1] ? [0, 1] : [0]).map(function (v) {
-            return '<div class="dk__bv"><button type="button" data-dk="' + s.key + ':' + v + '">+ № ' + (v + 1) + '</button><span class="dk__n">' + dkN(ds, s.key, v) + '</span></div>';
+            return '<div class="dk__bv"><button type="button" data-dk="' + s.key + ':' + v + '">+ № ' + (v + 1) + '</button>' + dkQ(ds, s.key, v) + '</div>';
           }).join('') + '</div>' : '') + '</div>';
       }).join('') + '</div></div>' +
       '<div class="dm4__ft">' + (open ? '<button type="button" class="btn btn--red" data-day-order="' + ds + '">Заказать на этот день</button>' : '<button type="button" class="btn btn--out" disabled>Приём закрыт</button>') + '</div></div>');
@@ -276,11 +297,13 @@
     if ((el = t.closest('[data-dk]'))) {
       var pk = el.dataset.dk.split(':'); A.addLine({ t: 'set', d: modalDay, k: pk[0], v: +pk[1], a: [], q: 1 });
       dkLight(el.closest('.dk'), el);
-      el.parentNode.querySelector('.dk__n').textContent = dkN(modalDay, pk[0], +pk[1]);
+      var qn = A.setCount(modalDay, pk[0], +pk[1]), qi = el.parentNode.querySelector('[data-dkq]');
+      if (qi) { qi.value = qn || ''; qi.parentNode.classList.toggle('is-on', qn > 0); }
       // подпись — из данных, не из текста: при быстром повторном клике запоминалось «✓ добавлено» (07.12)
       el.textContent = '✓ +1'; el.classList.add('is-ok'); clearTimeout(el._t);
       el._t = setTimeout(function () { if (el.isConnected) { el.textContent = '+ № ' + (+pk[1] + 1); el.classList.remove('is-ok'); } }, 1000); return;
     }
+    if (t.closest('.dk__n')) return;  // поле количества — не подсветка комплекса
     if ((el = t.closest('.dm4 .dk'))) { dkLight(el.classList.contains('is-sel') ? null : el, null); return; }
     if ((el = t.closest('[data-day-order]'))) { A.date = el.dataset.dayOrder; A.closeModal(); $('[data-md-box]').classList.remove('is-wide'); all(); $('#menu').scrollIntoView({ behavior: 'smooth' }); return; }
     if ((el = t.closest('[data-rn]'))) { var r = el.closest('.grp').querySelector('.d1.row'); r.scrollBy({ left: el.dataset.rn * r.clientWidth * 0.75, behavior: 'smooth' }); return; }

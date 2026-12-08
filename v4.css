@@ -457,3 +457,11 @@ html { scrollbar-gutter: stable; }
   .md__box > .x{position:sticky;top:10px;display:block;margin:10px 10px -42px auto;z-index:5;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
   .md__ft,.sm__row{position:sticky;bottom:0;z-index:4;background:#fff;margin-left:-18px;margin-right:-18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 }
+
+/* окно дня: количество комплекса руками (08.12): поле во всю ширину кнопки + «шт.». Шрифт поля 16px — иначе iPhone увеличивает страницу при вводе */
+.dk__n{display:flex;align-items:center;gap:4px;min-height:30px;color:var(--mute);font-size:12px;font-weight:400;cursor:text}
+.dk__n.is-on{color:var(--red);font-weight:700}
+.dk__n input{flex:1;min-width:0;width:100%;height:30px;padding:0 4px;border:1px solid var(--line);border-radius:6px;background:#fff;text-align:center;font:inherit;font-size:16px;font-weight:700;color:var(--ink)}
+.dk__n input::placeholder{color:#bbb;font-weight:400}
+.dk__n.is-on input{border-color:var(--red);color:var(--red)}
+.dk__n input:focus{outline:none;border-color:var(--red)}
