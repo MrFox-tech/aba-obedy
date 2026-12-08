@@ -435,3 +435,5 @@ html { scrollbar-gutter: stable; }
   .h4__fi{width:32px;height:32px}.h4__fi svg{width:16px;height:16px}
   .h4__facts b{font-size:18px}.h4__facts button > span{font-size:11.5px}
 }
+/* ленты дат, разделов и комплексов листаются только вбок: overflow-x:auto даёт и вертикальную прокрутку, на iPhone ленту тянуло пальцем вверх-вниз (08.12) */
+.dt,.cl,.mn4 .d1.row,.wk4__g{overflow-y:hidden;overscroll-behavior-x:contain}
