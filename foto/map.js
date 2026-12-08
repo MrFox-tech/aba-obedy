@@ -26,7 +26,6 @@ window.ABA_FOTO = {
 "id-08ee9768-2252-491c-9411-fd15617cbe9c": "foto/dishes/id-08ee9768-2252-491c-9411-fd15617cbe9c.jpg",
 "id-0ac271cd-a634-478c-a659-a107d3ff0b95": "foto/dishes/id-0ac271cd-a634-478c-a659-a107d3ff0b95.jpg",
 "id-0cf16d0d-bc31-45fd-9664-9248861f20e4": "foto/dishes/id-0cf16d0d-bc31-45fd-9664-9248861f20e4.jpg",
-"id-0e8d63b4-2ee4-4f94-9749-c025fdfdf4ec": "foto/dishes/id-0e8d63b4-2ee4-4f94-9749-c025fdfdf4ec.jpg",
 "id-1012f683-b36d-40a3-8d07-cbec334f3f70": "foto/dishes/id-1012f683-b36d-40a3-8d07-cbec334f3f70.jpg",
 "id-1106be59-2880-40c0-a39e-a5dea366ca3c": "foto/dishes/id-1106be59-2880-40c0-a39e-a5dea366ca3c.jpg",
 "id-197ad357-cdf3-48fa-9cd7-c8caff5209b3": "foto/dishes/id-197ad357-cdf3-48fa-9cd7-c8caff5209b3.jpg",

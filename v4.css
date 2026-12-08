@@ -552,3 +552,10 @@ button,.qty input,[data-dkq]{touch-action:manipulation}
   .dm4__xi span{flex:1;min-width:0}
   .dm4__xi em{white-space:nowrap}
 }
+
+/* телефон: серые подписи у заголовков групп («цена за персону · два меню…», «можно взять поштучно») — переносились в столбик, убраны (08.12) */
+@media (max-width:760px){.gh__t > span{display:none}}
+/* поле количества в окне дня: «0» пропадает, как только нажали — вписываешь своё (08.12) */
+.dk__n input:focus::placeholder{color:transparent}
+/* телефон: дата в заголовке первого экрана целиком — «Понедельник, 14 декабря» обрезалась справа (08.12) */
+@media (max-width:760px){.h4__h1{font-size:clamp(21px,6.7vw,30px)}}

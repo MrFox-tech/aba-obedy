@@ -114,7 +114,7 @@
     A.CATS.forEach(function (c) {
       if (t !== 'all' && t !== c[0]) return;
       var xs = A.catList(c[0]); if (!xs.length) return;
-      out += grp(c[1], A.plural(xs.length, 'позиция', 'позиции', 'позиций') + ' · каждый день', '<div class="d1' + (row ? ' row' : '') + '">' + xs.map(function (x) { return dishTile(x, d); }).join('') + '</div>', right(c[0], xs.length));
+      out += grp(c[1], '', '<div class="d1' + (row ? ' row' : '') + '">' + xs.map(function (x) { return dishTile(x, d); }).join('') + '</div>', right(c[0], xs.length));
     });
     $('[data-body]').innerHTML = out;
   }
