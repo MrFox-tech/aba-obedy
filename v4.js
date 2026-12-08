@@ -223,7 +223,7 @@
       '<div class="kr"><div class="kr__l">Период</div><div class="pills">' + [[5, 'Неделя'], [10, 'Две недели'], [21, 'Месяц (21 раб. день)']].map(function (p) { return '<button type="button" data-k-days="' + p[0] + '" class="' + (k.days === p[0] ? 'is-on' : '') + '">' + p[1] + '</button>'; }).join('') + '</div></div>' +
       '<div class="kr"><div class="kr__l">Комплекс</div><div class="pills">' + A.SETS.map(function (x) { return '<button type="button" data-k-set="' + x.key + '" class="' + (k.set === x.key ? 'is-on' : '') + '">' + esc(x.title) + ' · ' + x.price + ' ₽</button>'; }).join('') + '</div>' +
       kcomp(s) + '</div>' +
-      '</div><div class="kres"><small>' + k.ppl + ' чел. × ' + k.days + ' дн. × ' + money(s.price) + '</small><b>' + money(sum) + '</b><span>«' + esc(s.title) + '»: ' + esc(s.sub.toLowerCase()) + '. Без учёта доставки.</span>' +
+      '</div><div class="kres"><small>' + k.ppl + ' чел. × ' + k.days + ' дн. × ' + money(s.price) + '</small><b>' + money(sum) + '</b><span>«' + esc(s.title) + '»: ' + esc(s.sub.toLowerCase()) + '. ' + (k.ppl * s.price >= 4500 ? 'Доставка бесплатно.' : 'Доставка бесплатно при заказе на день от 4 500 ₽.') + '</span>' +
       '<button type="button" class="btn" data-scroll="#zayavka">Обсудить с менеджером</button></div>';
   }
 

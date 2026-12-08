@@ -416,3 +416,9 @@ html { scrollbar-gutter: stable; }
 @keyframes abaSk{from{opacity:.45}to{opacity:1}}
 .aba-wait main > section:not(.h4),.aba-wait .ft{visibility:hidden}
 .aba-wait #menu{min-height:100vh}
+
+/* бесплатная доставка — на первом экране, под сроком заказа (Абашин 08.12) */
+.h4__dlv{display:inline-flex;align-items:center;gap:10px;margin:16px 0 0;padding:8px 16px 8px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.06);font-size:15px;line-height:1.3;color:#d6d6d6}
+.h4__dlv svg{flex:none;color:var(--red)}.h4__dlv b{color:#fff;font-weight:700}
+@media (max-width:760px){.h4__dlv{margin-top:10px;padding:6px 12px 6px 10px;font-size:13px;gap:8px}.h4__dlv svg{width:18px;height:18px}}
+@media (max-width:760px){.faq__col:last-child details:nth-child(3){order:6}}
