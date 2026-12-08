@@ -5,18 +5,22 @@
   var A = window.ABA = {};
   var SET_KEY = { 'Лёгкий': 'light', 'Базовый': 'standard', 'Стандарт Хит': 'standard_hit', 'Комфорт': 'maxi', 'Максимум': 'maxi_plus' };
   var PART = { soup: 'SOUP', main: 'MAIN', salad: 'SALAD', side: 'SIDE', bake: 'BREAD', extra: 'DESSERT', drink: 'DRINK' };
+  // данные API идут в разметку строками: id и дата — только безопасные символы, числа — числами (08.12)
+  var sid = function (v) { return String(v == null ? '' : v).replace(/[^A-Za-z0-9_-]/g, ''); };
+  var n0 = function (v) { return v == null || v === '' || isNaN(+v) ? null : +v; };
   function fromPublic(P) {
+    P.days = (P.days || []).filter(function (d) { return /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(d.date); });
     var dish = function (x, day) {
       var p = PART[x.part] || 'DESSERT';
       if (day && x.line === 2 && /^(SOUP|MAIN|SALAD)$/.test(p)) p += '2';
       var k = x.kbju || {};
-      return { id: x.id, name: x.name, composition: x.composition, part: p, category: x.category, price: x.price,
-        weight: parseInt(x.weight, 10) || null, calories: k.kcal, protein: k.p, fat: k.f, carbs: k.c, photoUrl: x.photo || null };
+      return { id: sid(x.id), name: x.name, composition: x.composition, part: p, category: x.category, price: n0(x.price),
+        weight: parseInt(x.weight, 10) || null, calories: n0(k.kcal), protein: n0(k.p), fat: n0(k.f), carbs: n0(k.c), photoUrl: x.photo || null };
     };
     var first = P.days.filter(function (d) { return d.workday && d.sets && d.sets.length; })[0] || { sets: [] };
     var sizes = first.sets.map(function (s, i) {
       var v2 = /·\s*вариант 2/.test(s.name), title = s.name.replace(/\s*·.*$/, ''), key = SET_KEY[title] || 'set' + i;
-      return { key: key + (v2 ? '_v2' : ''), title: s.name, subtitle: s.description, price: s.price,
+      return { key: key + (v2 ? '_v2' : ''), title: s.name, subtitle: s.description, price: n0(s.price),
         parts: s.parts.map(function (p) { var q = PART[p] || p.toUpperCase(); return v2 && /^(SOUP|MAIN|SALAD)$/.test(q) ? q + '2' : q; }) };
     });
     var dl = P.deadline || '15:00';
