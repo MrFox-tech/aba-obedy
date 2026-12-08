@@ -127,7 +127,7 @@
   A.qtyHtml = function (q, kind, dis, min) {
     min = min == null ? 1 : min;
     return '<div class="qty" data-qty="' + esc(kind) + '"><button type="button" data-step="-1"' + (dis || q <= min && kind.indexOf('|') < 0 ? ' disabled' : '') + ' aria-label="Меньше">−</button>' +
-      '<input type="number" min="' + min + '" value="' + q + '"' + (dis ? ' disabled' : '') + ' aria-label="Количество"><button type="button" data-step="1"' + (dis ? ' disabled' : '') + ' aria-label="Больше">+</button></div>';
+      '<input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="' + q + '"' + (dis ? ' disabled' : '') + ' aria-label="Количество"><button type="button" data-step="1"' + (dis ? ' disabled' : '') + ' aria-label="Больше">+</button></div>';
   };
 
   /* корзина (та же, что у варианта 0) */
@@ -246,8 +246,18 @@
     if (q && e.target.tagName === 'INPUT' && q.dataset.qty.indexOf('|') > 0) setQty(q.dataset.qty, Math.max(0, parseInt(e.target.value, 10) || 0));
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModal(); openCart(false); } });
+  // телефон в заявке: 10–11 цифр, иначе подсказка у поля и не отправляем (08.12)
+  function phoneOk(f) {
+    var i = f.querySelector('[name=phone]'); if (!i) return true;
+    var n = (i.value.match(/\d/g) || []).length, ok = n >= 10 && n <= 11;
+    i.setCustomValidity(ok ? '' : 'Введите телефон полностью: например, +7 999 123-45-67');
+    if (!ok) i.reportValidity();
+    return ok;
+  }
+  document.addEventListener('input', function (e) { if (e.target.name === 'phone') e.target.setCustomValidity(''); });
   document.addEventListener('submit', function (e) {
     var f = e.target;
+    if ((f.matches('[data-order]') || f.matches('[data-lead]')) && !phoneOk(f)) { e.preventDefault(); return; }
     if (f.matches('[data-order]')) {
       e.preventDefault();
       console.log('Заказ (отправка не подключена):', { contact: Object.fromEntries(new FormData(f)), items: cart.map(function (i) { var tt = lineTitle(i); return { date: i.d, name: tt.n, dishes: tt.s, qty: i.q, sum: linePrice(i) * i.q }; }), total: totals().s });

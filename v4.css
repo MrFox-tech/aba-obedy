@@ -465,3 +465,65 @@ html { scrollbar-gutter: stable; }
 .dk__n input::placeholder{color:#bbb;font-weight:400}
 .dk__n.is-on input{border-color:var(--red);color:var(--red)}
 .dk__n input:focus{outline:none;border-color:var(--red)}
+
+/* калькулятор: цена комплекса в пилюле — отдельным элементом (на телефоне второй строкой) */
+.kr .pills button small{font-size:inherit;font-weight:inherit}
+.kr [data-k-set] small::before{content:" · "}
+/* телефон: калькулятор в один экран (08.12, пользователь) — плотнее строки, пилюли сеткой, блюда примера — только фото */
+@media (max-width:760px){
+  .r3k__box{padding:14px}
+  .kr{margin-bottom:12px}
+  .kr__l{align-items:center;margin-bottom:6px;font-size:14px}.kr__l b{font-size:18px}
+  .kr .pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .kr .pills button{height:34px;padding:0 4px;justify-content:center;text-align:center;font-size:12.5px;white-space:nowrap}
+  .kr [data-k-days] small{display:none}
+  .kr [data-k-set]{display:flex;flex-direction:column;align-items:center;height:42px!important;line-height:1.15}
+  .r3k__box{gap:12px}.r3k__box .kr:last-child{margin-bottom:0}
+  .kr [data-k-set] small{font-size:11.5px;font-weight:400;opacity:.8}.kr [data-k-set] small::before{content:none}
+  .kc{margin-top:8px;padding:10px}
+  .kc__l{margin:8px 0 6px}
+  .kc__d{display:flex;gap:6px;min-height:0;grid-auto-rows:auto}
+  .kc__d button{padding:0;background:none}
+  .kc__d i{width:60px;height:45px;border-radius:6px}
+  .kc__d span{display:none}
+  .kres{padding:14px 16px}.kres small{font-size:12px}
+  .kres b{font-size:28px;margin:2px 0 4px}
+  .kres span{min-height:0;font-size:12px}
+  .kres .btn{margin-top:10px;align-self:stretch;height:42px}
+}
+
+/* телефон: корзина листается целиком (08.12) — закреплённый низ с формой съедал экран, заказы обрезались */
+@media (max-width:760px){
+  .cart{overflow-y:auto;overscroll-behavior:contain}
+  .cart__hd{position:sticky;top:0;z-index:2;background:#fff;flex:none;padding:14px 18px}
+  .cart__body{flex:none;overflow:visible;padding:4px 18px 14px}
+  .cart__ft{flex:none;padding:16px 18px calc(18px + env(safe-area-inset-bottom))}
+  .cart__ft input,.cart__ft textarea{font-size:16px}
+}
+
+/* телефон: быстрые нажатия «+» не увеличивают страницу (двойной тап), поле количества 16px — iPhone не приближает при вводе (08.12) */
+button,.qty input,[data-dkq]{touch-action:manipulation}
+.qty button{-webkit-user-select:none;user-select:none}
+@media (max-width:760px){.qty input{font-size:16px}}
+
+/* FAQ без ::details-content (iPhone): стрелка поворачивается сразу при закрытии */
+.faq details.is-closing summary::after{transform:rotate(45deg);top:24px}
+
+/* телефон: окно дня компактнее (08.12, пользователь) — одно меню за раз, у выбранного комплекса видны только его блюда,
+   без кружков-фото в комплексах, «Заказать на этот день» прилипает к низу */
+.dm4__seg{display:none}
+@media (max-width:760px){
+  .dm4__seg{display:flex;margin-top:14px;background:var(--gray)}
+  .dm4__g{margin-top:10px}
+  .dm4[data-v="0"] [data-col="1"],.dm4[data-v="1"] [data-col="0"]{display:none}
+  .dm4__c{padding:10px}
+  .dm4__h{font-size:16px;margin-bottom:4px}
+  .dm4__i{gap:10px;padding:5px}
+  .dm4__i i{width:64px;height:48px}
+  .dm4.is-hl .dm4__i:not(.is-in){display:none}
+  .dm4__s{margin-top:16px}
+  .dk__ph{display:none}
+  .dk{padding:10px}
+  .dk__s{min-height:0;margin-top:6px}
+  .dm4__ft{position:sticky;bottom:0;z-index:4;background:#fff;margin:16px -18px -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+}

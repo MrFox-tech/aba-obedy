@@ -176,9 +176,17 @@
   document.addEventListener('focusin', function (e) { if (e.target.matches && e.target.matches('[data-dkq]')) e.target.select(); });
   // клик по комплексу: его блюда в «Меню № 1/№ 2» яркие, остальные бледнеют; «+ № N» — только колонка N.
   // 07.12 сперва было по наведению — пользователь: «лучше по клику». card = null — снять подсветку.
+  // телефон: в окне дня одно меню за раз — переключатель «Меню № 1 | № 2» (08.12, пользователь: компактнее)
+  var dmV = 0;
+  function dmSwitch(v) {
+    var box = $('.dm4'); if (!box) return;
+    dmV = +v; box.dataset.v = dmV;
+    [].forEach.call(box.querySelectorAll('[data-dmv]'), function (b) { b.classList.toggle('is-on', +b.dataset.dmv === dmV); });
+  }
   function dkLight(card, btn) {
     var box = $('.dm4'); if (!box) return;
     var parts = card ? card.dataset.dkp.split(' ') : [], v = btn ? btn.dataset.dk.split(':')[1] : null;
+    if (v != null) dmSwitch(v);
     box.classList.toggle('is-hl', !!card);
     [].forEach.call(box.querySelectorAll('.dk'), function (c) { c.classList.toggle('is-sel', c === card); });
     [].forEach.call(box.querySelectorAll('.dm4__i'), function (i) {
@@ -196,8 +204,9 @@
     };
     var ex = ['DESSERT', 'DRINK'].map(function (p) { return A.partDish(d, p); }).filter(Boolean);
     var T = { MAIN: 'второе', SOUP: 'суп', SALAD: 'салат', BREAD: 'пирожок' };
-    A.openModal('<div class="dm4"><div class="dm4__top"><h3>' + cap(A.dayLong(ds)) + (rel ? ' <em>' + rel + '</em>' : '') + '</h3>' +
+    A.openModal('<div class="dm4" data-v="' + dmV + '"><div class="dm4__top"><h3>' + cap(A.dayLong(ds)) + (rel ? ' <em>' + rel + '</em>' : '') + '</h3>' +
       '<div class="dish__m">' + (open ? 'Заказ на этот день — до ' + esc(d.cutoffTime) + ', ' + A.dayShort(d.cutoffDate) : 'Приём заказов на этот день закрыт') + '</div></div>' +
+      '<div class="seg dm4__seg">' + [0, 1].map(function (v) { return '<button type="button" data-dmv="' + v + '" class="' + (dmV === v ? 'is-on' : '') + '">Меню № ' + (v + 1) + '</button>'; }).join('') + '</div>' +
       '<div class="dm4__g">' + col(0) + col(1) + '</div>' +
       (ex.length ? '<div class="dm4__x"><b>К обеду в этот день</b>' + ex.map(function (x) {
         return '<button type="button" class="dm4__xi" data-dish-day="' + x.id + '"><i>' + A.photo(x) + '</i><span>' + esc(x.name) + '</span><em>' + money(x.price) + '</em></button>';
@@ -249,8 +258,8 @@
     var k = st.k, s = A.setByKey(k.set), sum = k.ppl * k.days * s.price;
     $('[data-k]').innerHTML = '<div>' +
       '<div class="kr"><div class="kr__l">Сколько человек обедает<b>' + k.ppl + '</b></div><input type="range" min="5" max="200" step="5" value="' + k.ppl + '" data-k-ppl></div>' +
-      '<div class="kr"><div class="kr__l">Период</div><div class="pills">' + [[5, 'Неделя'], [10, 'Две недели'], [21, 'Месяц (21 раб. день)']].map(function (p) { return '<button type="button" data-k-days="' + p[0] + '" class="' + (k.days === p[0] ? 'is-on' : '') + '">' + p[1] + '</button>'; }).join('') + '</div></div>' +
-      '<div class="kr"><div class="kr__l">Комплекс</div><div class="pills">' + A.SETS.map(function (x) { return '<button type="button" data-k-set="' + x.key + '" class="' + (k.set === x.key ? 'is-on' : '') + '">' + esc(x.title) + ' · ' + x.price + ' ₽</button>'; }).join('') + '</div>' +
+      '<div class="kr"><div class="kr__l">Период</div><div class="pills">' + [[5, 'Неделя'], [10, 'Две недели'], [21, 'Месяц<small> (21 раб. день)</small>']].map(function (p) { return '<button type="button" data-k-days="' + p[0] + '" class="' + (k.days === p[0] ? 'is-on' : '') + '">' + p[1] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="kr"><div class="kr__l">Комплекс</div><div class="pills">' + A.SETS.map(function (x) { return '<button type="button" data-k-set="' + x.key + '" class="' + (k.set === x.key ? 'is-on' : '') + '"><span>' + esc(x.title) + '</span><small>' + x.price + ' ₽</small></button>'; }).join('') + '</div>' +
       kcomp(s) + '</div>' +
       '</div><div class="kres"><small>' + k.ppl + ' чел. × ' + k.days + ' дн. × ' + money(s.price) + '</small><b>' + money(sum) + '</b><span>«' + esc(s.title) + '»: ' + esc(s.sub.toLowerCase()) + '. ' + (k.ppl * s.price >= 4500 ? 'Доставка бесплатно.' : 'Доставка бесплатно при заказе на день от 4 500 ₽.') + '</span>' +
       '<button type="button" class="btn" data-scroll="#zayavka">Обсудить с менеджером</button></div>';
@@ -294,6 +303,7 @@
     if ((el = t.closest('[data-shift]'))) { var i = idx() + (+el.dataset.shift); if (A.DAYS[i]) { A.date = A.DAYS[i].date; all(); } return; }
     if ((el = t.closest('[data-day]'))) { A.date = el.dataset.day; all(); return; }
     if ((el = t.closest('[data-go]'))) { dayModal(el.dataset.go); return; }
+    if ((el = t.closest('[data-dmv]'))) { dmSwitch(el.dataset.dmv); return; }
     if ((el = t.closest('[data-dk]'))) {
       var pk = el.dataset.dk.split(':'); A.addLine({ t: 'set', d: modalDay, k: pk[0], v: +pk[1], a: [], q: 1 });
       dkLight(el.closest('.dk'), el);
@@ -343,6 +353,28 @@
     if (t.closest('[data-qty="sm"]')) { st.sm.q = Math.max(1, parseInt(t.value, 10) || 1); setModal(); return; }
     if (t.matches('[data-k-ppl]')) calc();
   });
+  // FAQ: плавное раскрытие там, где нет ::details-content (Safari/iPhone — 08.12, пользователь). Открыт один вопрос:
+  // name="faq" снимаем, иначе браузер сам мгновенно закрывает соседа и анимация ломается
+  if (!(window.CSS && CSS.supports && CSS.supports('selector(::details-content)'))) {
+    var faqAnim = function (d, open) {
+      var from = d.offsetHeight, to;
+      if (open) { d.classList.remove('is-closing'); d.open = true; to = d.offsetHeight; }
+      else { d.open = false; to = d.offsetHeight; d.open = true; d.classList.add('is-closing'); }
+      clearTimeout(d._ft);
+      d.style.overflow = 'hidden'; d.style.transition = 'none'; d.style.height = from + 'px';
+      d.offsetHeight;  // зафиксировать начальную высоту
+      d.style.transition = 'height .28s ease'; d.style.height = to + 'px';
+      d._ft = setTimeout(function () { if (!open) d.open = false; d.classList.remove('is-closing'); d.style.height = d.style.overflow = d.style.transition = ''; }, 300);
+    };
+    [].forEach.call(document.querySelectorAll('.faq details[name]'), function (d) { d.dataset.grp = d.getAttribute('name'); d.removeAttribute('name'); });
+    document.addEventListener('click', function (e) {
+      var sm = e.target.closest('.faq summary'); if (!sm) return;
+      e.preventDefault();
+      var d = sm.parentNode, open = !d.open || d.classList.contains('is-closing');
+      if (open) [].forEach.call(document.querySelectorAll('.faq details[open]'), function (o) { if (o !== d && !o.classList.contains('is-closing')) faqAnim(o, false); });
+      faqAnim(d, open);
+    });
+  }
   document.addEventListener('input', function (e) { if (e.target.matches('[data-k-ppl]')) { st.k.ppl = +e.target.value; e.target.closest('.kr').querySelector('b').textContent = st.k.ppl; } });
   // окно блюда как окно комплекса: фото слева квадратом, справа описание и «входит в комплексы» на этот день
   var od = A.openDish; A.openDish = function (id) {
