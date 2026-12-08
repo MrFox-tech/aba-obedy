@@ -255,18 +255,43 @@
     return ok;
   }
   document.addEventListener('input', function (e) { if (e.target.name === 'phone') e.target.setCustomValidity(''); });
+  // заявки: на aba-catering.ru — в ajax/obedy_order.php (очередь CRM, как корзина сайта); на показе (Pages) — только в консоль
+  var ORDER_URL = /(^|\.)aba-catering\.ru$/.test(location.hostname) ? '/ajax/obedy_order.php' : '';
+  function send(f, extra, done) {
+    var btn = f.querySelector('[type=submit]'), fd = new FormData(f);
+    Object.keys(extra).forEach(function (k) { fd.append(k, extra[k]); });
+    if (!ORDER_URL) { console.log('Заявка (на показе не отправляется):', Object.fromEntries(fd)); done(); return; }
+    if (btn.disabled) return;
+    btn.disabled = true;
+    fetch(ORDER_URL, { method: 'POST', body: fd, credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok) throw new Error(j && j.error || 'ошибка');
+        if (window.ym) try { ym(98404055, 'reachGoal', 'okno-spasibo', { URL: location.href }); } catch (x) {}
+        done();
+      })
+      .catch(function (x) {
+        alert('Не получилось отправить заявку' + (x && x.message && x.message !== 'ошибка' ? ': ' + x.message : '') + '. Позвоните нам: +7 (499) 372-12-22');
+      })
+      .then(function () { btn.disabled = false; });
+  }
   document.addEventListener('submit', function (e) {
     var f = e.target;
     if ((f.matches('[data-order]') || f.matches('[data-lead]')) && !phoneOk(f)) { e.preventDefault(); return; }
     if (f.matches('[data-order]')) {
       e.preventDefault();
-      console.log('Заказ (отправка не подключена):', { contact: Object.fromEntries(new FormData(f)), items: cart.map(function (i) { var tt = lineTitle(i); return { date: i.d, name: tt.n, dishes: tt.s, qty: i.q, sum: linePrice(i) * i.q }; }), total: totals().s });
-      cart = []; save();
-      $('[data-cart-ft]').innerHTML = '';
-      $('[data-cart-body]').innerHTML = '<div class="cart__ok"><b>Заказ принят</b>Менеджер перезвонит и подтвердит состав и время доставки.</div>';
-      paint();
+      var items = cart.map(function (i) { var tt = lineTitle(i); return { date: i.d, day: A.dayLong(i.d), name: tt.n, dishes: tt.s, qty: i.q, sum: linePrice(i) * i.q }; });
+      send(f, { kind: 'order', items: JSON.stringify(items), total: totals().s }, function () {
+        cart = []; save();
+        $('[data-cart-ft]').innerHTML = '';
+        $('[data-cart-body]').innerHTML = '<div class="cart__ok"><b>Заказ принят</b>Менеджер перезвонит и подтвердит состав и время доставки.</div>';
+        paint();
+      });
     }
-    if (f.matches('[data-lead]')) { e.preventDefault(); f.querySelector('.lead__ok').hidden = false; f.reset(); }
+    if (f.matches('[data-lead]')) {
+      e.preventDefault();
+      send(f, { kind: 'lead' }, function () { f.querySelector('.lead__ok').hidden = false; f.reset(); });
+    }
   });
 
   A.start = function () {
