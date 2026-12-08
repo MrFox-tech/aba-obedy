@@ -4,8 +4,19 @@
   var st = { tab: 'all', v: 0, sm: null, k: { ppl: 20, days: 21, set: 'maxi' } };
   var qd = new URLSearchParams(location.search).get('date');
   // 08.12 выбор вида блока цифр первого экрана: ?hf=1|2|3 (по умолчанию 1)
-  var hf = new URLSearchParams(location.search).get('hf');
-  if (/^[123]$/.test(hf || '')) document.documentElement.classList.replace('hf1', 'hf' + hf);
+  // временный переключатель вида внизу справа — пока выбирают; номер помнится в sessionStorage и в адресе
+  var hf = new URLSearchParams(location.search).get('hf') || sessionStorage.getItem('aba-hf') || '1';
+  function setHf(n) {
+    hf = n; sessionStorage.setItem('aba-hf', n);
+    document.documentElement.classList.remove('hf1', 'hf2', 'hf3'); document.documentElement.classList.add('hf' + n);
+    A.$$('[data-hf]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.hf === n); });
+    if (A.date) history.replaceState(null, '', '?date=' + A.date + '&hf=' + n);
+  }
+  var hfSw = document.createElement('div'); hfSw.className = 'hfsw';
+  hfSw.innerHTML = '<span>Блок цифр</span>' + ['1', '2', '3'].map(function (n) { return '<button type="button" data-hf="' + n + '">' + n + '</button>'; }).join('');
+  document.body.appendChild(hfSw);
+  hfSw.addEventListener('click', function (e) { var b = e.target.closest('[data-hf]'); if (b) setHf(b.dataset.hf); });
+  setHf(/^[123]$/.test(hf) ? hf : '1');
   if (qd && A.dayByDate(qd)) A.date = qd;
   var FULL = A.SETS[A.SETS.length - 1];
   var ICON = {};
@@ -258,7 +269,7 @@
     hero(); head(); days(); tabs(); week();
     var b = $('[data-body]'); b.classList.add('is-out');
     setTimeout(function () { body(); b.classList.remove('is-out'); }, 120);
-    history.replaceState(null, '', '?date=' + A.date);
+    history.replaceState(null, '', '?date=' + A.date + '&hf=' + hf);
   }
 
   document.addEventListener('click', function (e) {
