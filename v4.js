@@ -295,7 +295,6 @@
     hero(); head(); days(); tabs(); week();
     var b = $('[data-body]'); b.classList.add('is-out');
     setTimeout(function () { body(); b.classList.remove('is-out'); }, 120);
-    history.replaceState(null, '', '?date=' + A.date);
   }
 
   document.addEventListener('click', function (e) {
